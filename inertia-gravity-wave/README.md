@@ -7,6 +7,9 @@ Figures and animations for the Wikipedia article
   on Commons. Water in a rotating, stratified tank is displaced vertically, horizontally, and at an angle, as one parcel
   (top row) and as the plane wave that its motion belongs to (bottom row), from the exact linear solution. It also
   writes a still at 0.6 of an inertial period.
+- `dispersion.jl`: *Inertia–gravity wave dispersion, speeds, and energy partition* on Commons. The frequency, the
+  phase and group speeds, and the ratio of kinetic to potential energy of inertia–gravity waves in a rotating layer of
+  fluid, against the horizontal wavenumber on a logarithmic axis.
 - `plotting.jl`: the colors and theme shared by the figures and the animations, and `save_figure` and
   `save_animation`, which write them to the output directory.
 - `video_encoding.jl`: records the animations without loss, then encodes them for Wikimedia Commons as AV1 in WebM,
@@ -14,6 +17,7 @@ Figures and animations for the Wikipedia article
 
 ```sh
 julia --project parcel_oscillations.jl
+julia --project dispersion.jl
 ```
 
 Outputs go to `output/`, which git ignores, unless `OUTPUT_DIRECTORY` names another directory.
@@ -27,6 +31,12 @@ Outputs go to `output/`, which git ignores, unless `OUTPUT_DIRECTORY` names anot
   five parcels a quarter of a wavelength apart across its crests, with a wavelength of 0.8 of the tank's width. In one
   inertial period, $2\pi/f$, the parcels go around 3, 1, and 2 times, so the animation loops; the video shows two loops
   of 8 s at 25 frames per second, at 3000 × 2492 px.
+- **Dispersion:** the linear shallow-water equations on an $f$-plane, whose inertia–gravity waves have
+  $\omega^2 = f^2 + gHK^2$ (Gill 1982, eq. 8.2.7), with $K$ the horizontal wavenumber. Frequencies are in units of $f$,
+  speeds in units of $c = \sqrt{gH}$, and $K$ from 0.1 to 10 in units of $1/L_\text{R}$, where $L_\text{R} = c/f$ is the
+  Rossby radius of deformation. The phase and group speeds multiply to $c^2$ (Gill 1982, eq. 7.3.8), and the ratio
+  of kinetic to potential energy is $1 + 2/(KL_\text{R})^2$ (Gill 1982, eq. 8.3.5). The faint line at $KL_\text{R} = 1$
+  marks where rotation and gravity contribute equally to $\omega^2$.
 
 ## What the lead animation shows
 

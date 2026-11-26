@@ -10,17 +10,22 @@ const OUTPUT_DIRECTORY = mkpath(get(ENV, "OUTPUT_DIRECTORY", joinpath(@__DIR__, 
 
 const INK = colorant"#0b0b0b"
 const MUTED = colorant"#52514e"
+const FAINT = colorant"#c3c2b7"
 const PAPER = colorant"#ffffff"
+const BLUE = colorant"#2a78d6"
 const ORANGE = colorant"#eb6834"
 const AQUA = colorant"#1baf7a"
 
 const ARTICLE_THEME = Theme(
     fonts = (; regular = "DejaVu Sans", bold = "DejaVu Sans Bold", italic = "DejaVu Sans Oblique"),
     backgroundcolor = PAPER,
+    Axis = (; xgridvisible = false, ygridvisible = false, topspinevisible = false, rightspinevisible = false,
+            xticklabelcolor = MUTED, yticklabelcolor = MUTED, titlefont = :bold, titlealign = :left),
     Legend = (; framevisible = false, labelcolor = INK),
 )
 
 italic(s) = rich(s; font = :italic)
+sub(s) = subscript(s)
 
 """Save `figure` to the output directory as `name.format` for each of `formats`, at twice its size."""
 function save_figure(figure, name; formats = ("svg", "png"))
